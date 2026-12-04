@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from fractions import Fraction
 
 import pytest
 
@@ -34,6 +35,8 @@ def test_all_real_funcs_run(func: Callable | LatexExpr):
     [
         ((x**y) ** z, r"\left(x^{y}\right)^{z}"),
         (x ** (y**z), r"x^{y^{z}}"),
+        (x ** Fraction(1, 2), r"x^{\left(1/2\right)}"),
+        (Fraction(1, 2) ** x, r"\left(1/2\right)^{x}"),
         (Real(-2) ** x, r"\left(-2\right)^{x}"),
         (Real(-2.5) ** x, r"\left(-2.5\right)^{x}"),
         (Real(-0.0) ** x, r"\left(-0.0\right)^{x}"),

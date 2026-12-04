@@ -1,5 +1,7 @@
 import ast
 import math
+import operator
+from fractions import Fraction
 
 import pytest
 
@@ -184,3 +186,18 @@ def test_valid_unicode_identifiers_and_backend_namespaces(name):
     assert function(2) == pytest.approx(2 + math.pi)
     assert as_code(real.pi) == "real.pi"
     assert str(make_function("namespace.f")(1)) == "namespace.f(1)"
+
+
+@pytest.mark.parametrize("value", [Fraction(1, 2), Fraction(-3, 2), Fraction(3)])
+@pytest.mark.parametrize(
+    "name", ["add", "sub", "mul", "truediv", "floordiv", "mod", "pow"]
+)
+def test_fractions_are_grouped_in_generated_code(name, value):
+    op = getattr(operator, name)
+    x = Real("x")
+    for expression, expected in [
+        (op(x, value), op(4.0, float(value))),
+        (op(value, x), op(float(value), 4.0)),
+        (-op(x, value), -op(4.0, float(value))),
+    ]:
+        assert eval(as_code(expression), {"x": 4.0}) == pytest.approx(expected)

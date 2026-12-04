@@ -4,6 +4,8 @@ Symbolite Changelog
 Unreleased
 ----------
 - Add the variadic functions `real.max` and `real.min`.
+- Fix the grouping of `Fraction` values in generated code and LaTeX:
+  `x**Fraction(1, 2)` was compiled as `x ** 1/2`.
 
 1.3.0 (2026-11-23)
 ------------------

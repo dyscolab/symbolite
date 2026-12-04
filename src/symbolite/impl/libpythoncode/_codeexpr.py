@@ -14,6 +14,7 @@ import keyword
 import math
 from collections.abc import Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 from unicodedata import normalize
 
@@ -69,6 +70,9 @@ def _coerce(value: Any) -> CodeExpr:
         text = repr(value)
         # A leading minus is unary syntax, including for negative zero.
         return CodeExpr(text, precedence=2 if text.startswith("-") else 100)
+    if isinstance(value, Fraction):
+        # Written as a division, so it has the same precedence.
+        return CodeExpr(str(value), precedence=1)
     return CodeExpr(str(value))
 
 

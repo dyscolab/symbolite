@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 
 from ...core.function import Function, Operator
@@ -42,6 +43,9 @@ def _coerce(value: Any) -> LatexExpr:
         text = repr(value)
         # Signed literals have the same precedence as unary negation.
         return LatexExpr(text, precedence=2 if text.startswith("-") else 100)
+    if isinstance(value, Fraction):
+        # Written as a division, so it has the same precedence.
+        return LatexExpr(str(value), precedence=1)
     return LatexExpr(str(value))
 
 
