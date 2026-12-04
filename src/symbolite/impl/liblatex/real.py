@@ -81,6 +81,8 @@ log = as_function(abstract_real.log)
 log10 = as_function(abstract_real.log10)
 log1p = as_function(abstract_real.log1p)
 log2 = as_function(abstract_real.log2)
+max = as_function(abstract_real.max)
+min = as_function(abstract_real.min)
 modf = as_function(abstract_real.modf)
 nextafter = as_function(abstract_real.nextafter)
 radians = as_function(abstract_real.radians)
@@ -173,6 +175,8 @@ __all__ = [
     "log10",
     "lshift",
     "lt",
+    "max",
+    "min",
     "mod",
     "modf",
     "mul",

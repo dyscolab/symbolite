@@ -59,6 +59,8 @@ latex_names = {
     abstract_real.log10: "\\log_{10}",
     abstract_real.log1p: "\\operatorname{log1p}",
     abstract_real.log2: "\\log_2",
+    abstract_real.max: "\\max",
+    abstract_real.min: "\\min",
     abstract_real.modf: "\\operatorname{modf}",
     abstract_real.nextafter: "\\operatorname{nextafter}",
     abstract_real.radians: "\\operatorname{rad}",

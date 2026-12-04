@@ -12,6 +12,7 @@ into values and functions defined in NumPy.
 from __future__ import annotations
 
 import operator as op
+from functools import reduce
 from typing import Any
 
 import numpy as np
@@ -120,6 +121,18 @@ log = np.log
 log10 = np.log10
 log1p = np.log1p
 log2 = np.log2
+
+
+def max(*values: Any, _reduce=reduce, _maximum=np.maximum) -> Any:
+    """Elementwise largest of one or more values."""
+    return _reduce(_maximum, values)
+
+
+def min(*values: Any, _reduce=reduce, _minimum=np.minimum) -> Any:
+    """Elementwise smallest of one or more values."""
+    return _reduce(_minimum, values)
+
+
 modf = np.modf
 nextafter = np.nextafter
 pow = np.power
@@ -141,4 +154,4 @@ tau = 2 * np.pi
 
 Real = Unsupported
 
-del np, Unsupported
+del np, reduce, Unsupported

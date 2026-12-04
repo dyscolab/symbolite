@@ -50,6 +50,8 @@ _functions = {
     "log10": (3,),
     "log1p": (3,),
     "log2": (3,),
+    "max": (1, 2),
+    "min": (1, 2),
     "modf": (3.0,),
     "nextafter": (3, 4),
     # "perm": (3,),

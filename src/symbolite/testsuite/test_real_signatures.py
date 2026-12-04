@@ -1,5 +1,6 @@
 import math
 
+import numpy as np
 import pytest
 
 from symbolite import Real, real, translate
@@ -61,6 +62,39 @@ def test_hypot_contract_and_generated_execution(libsl):
     assert as_code(expression) == "real.hypot(x, y, z)"
     block = Block((x, y, z), (result,), (Assign(result, expression),))
     assert float(translate(block, libsl)(3, 4, 12)) == pytest.approx(13)
+
+
+@pytest.mark.parametrize("values", [(3,), (3, -4), (3.5, -4, 12)])
+@pytest.mark.parametrize("libsl", [libstd, libnumpy, libjax, libsympy])
+def test_variadic_max_and_min_across_backends(values, libsl):
+    assert float(translate(real.max(*values), libsl)) == max(values)
+    assert float(translate(real.min(*values), libsl)) == min(values)
+
+
+def test_numpy_max_and_min_are_elementwise():
+    x = np.array([1.0, 5.0])
+    assert libnumpy.real.max(x, 2, 3).tolist() == [3, 5]
+    assert libnumpy.real.min(x, 2, 3).tolist() == [1, 2]
+
+
+def test_max_and_min_compile_with_numba():
+    pytest.importorskip("numba")
+    from symbolite.impl import libnumba
+
+    x, result = Real("x"), Real("result")
+    for expression, expected in [
+        (real.max(x), 2.5),
+        (real.max(x, 2, 3), 3),
+        (real.min(x, 2, 3), 2),
+    ]:
+        block = Block((x,), (result,), (Assign(result, expression),))
+        assert translate(block, libnumba)(2.5) == expected
+
+
+def test_max_and_min_latex():
+    x, y = Real("x"), Real("y")
+    assert str(translate(real.max(x, y), liblatex)) == r"\max\left( x, y \right)"
+    assert str(translate(real.min(x, y), liblatex)) == r"\min\left( x, y \right)"
 
 
 def test_hypot_and_gamma_have_distinct_latex_names():

@@ -120,6 +120,18 @@ log = math.log
 log10 = math.log10
 log1p = math.log1p
 log2 = math.log2
+
+
+def max(*values: Any, _max=max) -> Any:
+    """Largest of one or more values."""
+    return _max(values)
+
+
+def min(*values: Any, _min=min) -> Any:
+    """Smallest of one or more values."""
+    return _min(values)
+
+
 modf = math.modf
 nextafter = math.nextafter
 log2 = math.log2
