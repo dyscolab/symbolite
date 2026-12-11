@@ -102,6 +102,9 @@ def translate_layer(
             return children[0]
         case "call":
             func, args, kwargs = call_parts(layer, children)
+            if isinstance(func, Function):
+                # Translating to symbolite itself: rebuild from the stored form.
+                func = func.from_call_args
             try:
                 return func(*args, **kwargs)
             except Exception as ex:

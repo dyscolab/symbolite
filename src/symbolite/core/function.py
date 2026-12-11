@@ -66,6 +66,15 @@ class Function[O: Value[Any]](SymboliteObject[FunctionInfo[O]]):
 
         return info.output_type(expr)
 
+    def from_call_args(self, *args: Any, **kwds: Any) -> O:
+        """Rebuild a call from the arguments it stores.
+
+        Translation uses this to rebuild expressions with symbolite functions.
+        It is the same as calling the function, unless the function stores its
+        arguments in a different form than users pass them (see ``real.piecewise``).
+        """
+        return self(*args, **kwds)
+
 
 class VariadicFunction[I, O: Value[Any]](Function[O]):
     """A function with a homogeneous, variadic positional argument list."""

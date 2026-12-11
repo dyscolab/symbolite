@@ -37,7 +37,7 @@ VECTOR_OPERATIONS = {
     "sum",
     "prod",
 }
-BOOLEAN_OPERATIONS = {"and_", "or_", "xor"}
+BOOLEAN_OPERATIONS = {"and_", "not_", "or_", "xor"}
 SYMPY_VECTOR_OPERATIONS = {"getitem", "sum", "prod"}
 
 

@@ -5,5 +5,6 @@ import sympy as sy
 and_ = sy.And
 or_ = sy.Or
 xor = sy.Xor
+not_ = sy.Not
 
 Boolean = sy.Symbol

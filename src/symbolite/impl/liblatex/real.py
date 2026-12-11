@@ -10,9 +10,12 @@ Code-emitting counterparts for ``symbolite.abstract.real``.
 
 from __future__ import annotations
 
+from typing import Any
+
 from ...abstract import real as abstract_real
 from ._latexexpr import (
     LatexExpr,
+    _coerce,
     as_function,
     as_named_value,
     as_operator,
@@ -82,6 +85,19 @@ log10 = as_function(abstract_real.log10)
 log1p = as_function(abstract_real.log1p)
 log2 = as_function(abstract_real.log2)
 max = as_function(abstract_real.max)
+
+
+def piecewise(*args: Any) -> LatexExpr:
+    """A cases environment: a row per branch and ``otherwise`` last."""
+    rows = [
+        f"{_coerce(args[i]).text} & \\text{{if }} {_coerce(args[i + 1]).text}"
+        for i in range(0, len(args) - 1, 2)
+    ]
+    rows.append(f"{_coerce(args[-1]).text} & \\text{{otherwise}}")
+    body = " \\\\ ".join(rows)
+    return LatexExpr(f"\\begin{{cases}} {body} \\end{{cases}}")
+
+
 min = as_function(abstract_real.min)
 modf = as_function(abstract_real.modf)
 nextafter = as_function(abstract_real.nextafter)
@@ -186,6 +202,7 @@ __all__ = [
     "nextafter",
     "or_",
     "pi",
+    "piecewise",
     "pos",
     "pow",
     "radians",

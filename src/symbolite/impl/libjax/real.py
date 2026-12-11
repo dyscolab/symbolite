@@ -128,6 +128,15 @@ def max(*values: Any, _reduce=reduce, _maximum=np.maximum) -> Any:
     return _reduce(_maximum, values)
 
 
+def piecewise(*args: Any, _select=np.select) -> Any:
+    """Elementwise first value whose condition is true.
+
+    Takes flat (value, condition, ..., otherwise) arguments.
+    Every value is evaluated, as in jax.numpy.select.
+    """
+    return _select(list(args[1:-1:2]), list(args[0:-1:2]), args[-1])
+
+
 def min(*values: Any, _reduce=reduce, _minimum=np.minimum) -> Any:
     """Elementwise smallest of one or more values."""
     return _reduce(_minimum, values)

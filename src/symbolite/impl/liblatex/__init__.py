@@ -10,7 +10,7 @@ into values and functions defined in Python into latex.
 """
 
 from .. import Kind
-from . import lang, real
+from . import boolean, lang, real
 
 KIND = Kind.CODE
-__all__ = ["lang", "real"]
+__all__ = ["boolean", "lang", "real"]

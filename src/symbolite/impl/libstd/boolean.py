@@ -7,5 +7,6 @@ from ...core import Unsupported
 and_ = operator.and_
 or_ = operator.or_
 xor = operator.xor
+not_ = operator.not_
 
 Boolean = Unsupported

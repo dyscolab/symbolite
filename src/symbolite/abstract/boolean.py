@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Self
 
 from ..core import Value
-from ..core.function import BinaryOperator
+from ..core.function import BinaryOperator, UnaryFunction
 from ..core.symbolite_object import get_symbolite_info
 
 
@@ -57,6 +57,10 @@ class Boolean(Value[bool]):
         """Implements reflected bitwise xor using the ^ operator."""
         return xor(other, self)
 
+    def __invert__(self) -> Boolean:
+        """Implements logical negation using the ~ operator."""
+        return not_(self)
+
 
 BinOp = BinaryOperator[Boolean, Boolean, Boolean]
 
@@ -65,3 +69,5 @@ xor = BinOp("xor", "boolean", precedence=-3, fmt="{} ^ {}", output_type=Boolean)
 or_ = BinOp("or_", "boolean", precedence=-4, fmt="{} | {}", output_type=Boolean)
 
 del BinOp
+
+not_ = UnaryFunction[Boolean, Boolean]("not_", "boolean", output_type=Boolean)

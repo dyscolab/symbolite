@@ -132,6 +132,14 @@ log10 = sy.Lambda(x, sy.log(x, 10))
 log1p = sy.Lambda(x, sy.log(1 + x))
 log2 = sy.Lambda(x, sy.log(x, 2))
 max = sy.Max
+
+
+def piecewise(*args: Any, _piecewise=sy.Piecewise) -> Any:
+    """sympy.Piecewise from flat (value, condition, ..., otherwise) arguments."""
+    pairs = [(args[i], args[i + 1]) for i in range(0, len(args) - 1, 2)]
+    return _piecewise(*pairs, (args[-1], True))
+
+
 min = sy.Min
 modf = Unsupported
 nextafter = Unsupported

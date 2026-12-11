@@ -3,6 +3,22 @@ Symbolite Changelog
 
 Unreleased
 ----------
+- Add `real.piecewise((value, condition), ..., otherwise)`, one node that chooses
+  the value of the first true condition, in every backend: `numpy.select` and
+  `jax.numpy.select`, `sympy.Piecewise`, a `cases` environment in LaTeX and a chain
+  of conditions in libstd and Numba. Numerical backends evaluate every value.
+  `real.where(condition, value, otherwise)` is shorthand for it.
+  Pieces are `(value, condition)` pairs (any two-item iterable), and the arguments
+  are checked: conditions must be Booleans, values must not be Booleans, strings or
+  `None`, and the otherwise value is required. Expressions store the arguments flat;
+  `piecewise.from_call_args` rebuilds from that form.
+- Add `Function.from_call_args`, which `translate` uses to rebuild calls of
+  symbolite functions (when translating to `symbolite.abstract`). It is the same
+  as calling the function unless the function overrides it.
+- Add `boolean.not_`, written `~condition`.
+- LaTeX: add a `boolean` namespace, so `&`, `|`, `^` and `~` in conditions are
+  written as `\land`, `\lor`, `\veebar` and `\lnot`. Translating them raised
+  `Unsupported`.
 - Add the variadic functions `real.max` and `real.min`.
 - Fix the grouping of `Fraction` values in generated code and LaTeX:
   `x**Fraction(1, 2)` was compiled as `x ** 1/2`.

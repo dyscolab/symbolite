@@ -84,6 +84,7 @@ log10 = as_function(abstract_real.log10)
 log1p = as_function(abstract_real.log1p)
 log2 = as_function(abstract_real.log2)
 max = as_function(abstract_real.max)
+piecewise = as_function(abstract_real.piecewise)
 min = as_function(abstract_real.min)
 modf = as_function(abstract_real.modf)
 nextafter = as_function(abstract_real.nextafter)
@@ -175,6 +176,7 @@ __all__ = [
     "nextafter",
     "or_",
     "pi",
+    "piecewise",
     "pos",
     "pow",
     "pow3",

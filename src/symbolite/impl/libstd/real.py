@@ -127,6 +127,14 @@ def max(*values: Any, _max=max) -> Any:
     return _max(values)
 
 
+def piecewise(*args: Any) -> Any:
+    """First value whose condition is true, from flat (value, condition, ..., otherwise)."""
+    for i in range(0, len(args) - 1, 2):
+        if args[i + 1]:
+            return args[i]
+    return args[-1]
+
+
 def min(*values: Any, _min=min) -> Any:
     """Smallest of one or more values."""
     return _min(values)
