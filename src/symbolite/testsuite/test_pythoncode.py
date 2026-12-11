@@ -5,7 +5,7 @@ from fractions import Fraction
 
 import pytest
 
-from symbolite import Real, Symbol, Vector, real, translate
+from symbolite import Real, Symbol, Vector, real, substitute, translate
 from symbolite.abstract.boolean import Boolean
 from symbolite.core.lang import Assign, Block
 from symbolite.impl import get_all_implementations, libstd
@@ -201,3 +201,21 @@ def test_fractions_are_grouped_in_generated_code(name, value):
         (-op(x, value), -op(4.0, float(value))),
     ]:
         assert eval(as_code(expression), {"x": 4.0}) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        (real.ne(Real("x") > 1, 0), "(x > 1) != 0"),
+        (real.eq(Real("x") > 1, Real("x") < 2), "(x > 1) == (x < 2)"),
+        (real.gt(Real("x"), Real("x") < 1), "x > (x < 1)"),
+        ((Real("x") + 1) * 2 > 3, "(x + 1) * 2 > 3"),
+    ],
+)
+def test_nested_comparisons_are_not_chained(expression, expected):
+    # Python reads a > b != 0 as a > b and b != 0.
+    code = as_code(expression)
+    assert code == expected
+    for x in (0.5, 1.5, 2.5):
+        direct = translate(substitute(expression, {Real("x"): x}), libstd)
+        assert eval(code, {"x": x}) == direct

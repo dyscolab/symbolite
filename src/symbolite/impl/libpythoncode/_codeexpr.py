@@ -108,9 +108,24 @@ def make_function(qualified_name: str) -> Any:
     return _function
 
 
+# Python chains comparisons: ``a > b != 0`` is ``a > b and b != 0``.
+_COMPARISONS = frozenset({"eq", "ne", "lt", "le", "gt", "ge"})
+
+
 def make_operator(
-    fmt: str, precedence: int, arity: int, *, right_associative: bool = False
+    fmt: str,
+    precedence: int,
+    arity: int,
+    *,
+    right_associative: bool = False,
+    non_associative: bool = False,
 ) -> Any:
+    """Code for an operator.
+
+    ``non_associative`` operators parenthesize operands of the same precedence on
+    both sides, as comparisons need: ``(a > b) != 0``.
+    """
+
     def _operator(*args: Any) -> CodeExpr:
         coerced = tuple(_coerce(arg) for arg in args)
         if arity == 1:
@@ -122,13 +137,17 @@ def make_operator(
             leading = coerced[0]
             trailing = coerced[1:]
             formatted_args = [
-                _maybe_parenthesize(leading, precedence, group_equal=right_associative),
+                _maybe_parenthesize(
+                    leading,
+                    precedence,
+                    group_equal=right_associative or non_associative,
+                ),
                 *(
                     _maybe_parenthesize(
                         arg,
                         precedence,
-                        group_equal=not right_associative
-                        and index == len(trailing) - 1,
+                        group_equal=non_associative
+                        or (not right_associative and index == len(trailing) - 1),
                     )
                     for index, arg in enumerate(trailing)
                 ),
@@ -155,6 +174,7 @@ def as_operator(obj: Operator[Any]) -> Any:
         info.precedence,
         info.arity,
         right_associative=info.fmt == "{} ** {}",
+        non_associative=info.name in _COMPARISONS,
     )
 
 

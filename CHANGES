@@ -20,6 +20,8 @@ Unreleased
   written as `\land`, `\lor`, `\veebar` and `\lnot`. Translating them raised
   `Unsupported`.
 - Add the variadic functions `real.max` and `real.min`.
+- Fix generated code for a comparison inside another comparison: `(x > 1) != 0`
+  was written as `x > 1 != 0`, which Python reads as `x > 1 and 1 != 0`.
 - Fix the grouping of `Fraction` values in generated code and LaTeX:
   `x**Fraction(1, 2)` was compiled as `x ** 1/2`.
 
