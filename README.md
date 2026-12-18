@@ -75,6 +75,22 @@ from symbolite.impl import libsympy
 print(translate(expr, libsympy))  # x + 3*y
 ```
 
+`translate_from` converts in the other direction, for example to use a
+derivative computed by SymPy:
+
+```python
+import sympy
+from symbolite import translate_from
+from symbolite.ops import as_code
+
+sx = sympy.Symbol("x", real=True)
+derivative = sympy.diff(translate(x**2 * y, libsympy), sx)
+print(as_code(translate_from(derivative, libsympy)))  # 2 * x * y
+```
+
+SymPy symbols become `Real` objects with the same name. Use the `symbols`
+argument to replace them with existing ones, as in `translate_from(expr, libsympy, {sx: x})`.
+
 Supported operations and numerical behavior depend on the backend. For example,
 standard-library lists and tuples support vector indexing and reductions;
 NumPy and JAX arrays also support vector arithmetic and elementwise comparisons.

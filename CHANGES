@@ -3,6 +3,10 @@ Symbolite Changelog
 
 Unreleased
 ----------
+- Add `translate_from(expr, libsl, symbols=None)`, the opposite of `translate`: it
+  converts an expression of another library into a symbolite expression. For now
+  only `libsympy` supports it. Symbols become `Real`, unless `symbols` says
+  what replaces them. Parts without an equivalent raise `Unsupported`.
 - Translate `Fraction` values to floats in the NumPy, JAX and Numba backends.
   They produced object arrays or a `TypeError`. Backends choose the conversion with
   the optional `lang.to_fraction`; without it, fractions are left unchanged.

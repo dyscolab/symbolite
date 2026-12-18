@@ -11,7 +11,8 @@ into values and functions defined in SymPy.
 
 from .. import Kind
 from . import boolean, lang, real, symbol, value, vector
+from ._frontend import Frontend
 
 KIND = Kind.VALUE
 
-__all__ = ["boolean", "lang", "real", "symbol", "value", "vector"]
+__all__ = ["Frontend", "boolean", "lang", "real", "symbol", "value", "vector"]

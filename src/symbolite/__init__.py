@@ -10,7 +10,7 @@ A minimal symbolic python package.
 
 from .abstract import Real, Symbol, Vector, real, vector
 from .core.function import UserFunction
-from .ops import substitute, translate
+from .ops import substitute, translate, translate_from
 
 __all__ = [
     "Real",
@@ -20,5 +20,6 @@ __all__ = [
     "real",
     "substitute",
     "translate",
+    "translate_from",
     "vector",
 ]
