@@ -3,6 +3,9 @@ Symbolite Changelog
 
 Unreleased
 ----------
+- Translate `Fraction` values to floats in the NumPy, JAX and Numba backends.
+  They produced object arrays or a `TypeError`. Backends choose the conversion with
+  the optional `lang.to_fraction`; without it, fractions are left unchanged.
 - Add `real.piecewise((value, condition), ..., otherwise)`, one node that chooses
   the value of the first true condition, in every backend: `numpy.select` and
   `jax.numpy.select`, `sympy.Piecewise`, a `cases` environment in LaTeX and a chain

@@ -10,6 +10,7 @@ Translate a symbolic structure using an implementation.
 
 import types
 from collections.abc import Callable
+from fractions import Fraction
 from functools import partial, singledispatch
 from operator import attrgetter
 from reprlib import Repr
@@ -133,11 +134,15 @@ def _resolve(libsl: types.ModuleType, name: str) -> Any:
     return value
 
 
+# Backends without these converters receive the value unchanged.
+_OPTIONAL_CONVERTERS = ("to_str", "to_fraction")
+
 _LANG_TRANSLATORS: dict[type[Any], str] = {
     bool: "to_bool",
     int: "to_int",
     float: "to_float",
     str: "to_str",
+    Fraction: "to_fraction",
     Assign: "Assign",
     Block: "Block",
 }
@@ -145,7 +150,7 @@ _LANG_TRANSLATORS: dict[type[Any], str] = {
 
 def translate_lang(obj: Any, libsl: types.ModuleType, *, name: str) -> Any:
     """Delegate to the language capability bound by type registration."""
-    if name == "to_str" and not hasattr(libsl.lang, name):
+    if name in _OPTIONAL_CONVERTERS and not hasattr(getattr(libsl, "lang", None), name):
         return obj
     translator = _resolve(libsl, f"lang.{name}")
     if name in ("Assign", "Block"):
@@ -263,7 +268,7 @@ _dispatch = TraversalDispatch(
     translate,
     metadata_exclusions=(Value,),
     terminal_handlers=(
-        *(translate.dispatch(cls) for cls in (bool, int, float, str)),
+        *(translate.dispatch(cls) for cls in (bool, int, float, str, Fraction)),
         translate_named_function,
         translate_user_function_info,
     ),

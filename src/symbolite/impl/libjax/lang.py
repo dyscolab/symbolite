@@ -10,4 +10,12 @@ JAX-backed implementations for language primitives.
 
 from __future__ import annotations
 
+from fractions import Fraction
+from typing import Any
+
 from ..libstd.lang import *
+
+
+def to_fraction(value: Fraction, libsl: Any) -> float:
+    """JAX arrays cannot hold fractions."""
+    return float(value)
